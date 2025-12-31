@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2026 Time Travel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  background: radial-gradient(circle, #020024, #090979, #000);
+  color: #fff;
+}
+
+/* CENTER */
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* PRELOADER */
+#preloader {
+  font-size: 24px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: .3; }
+  50% { opacity: 1; }
+  100% { opacity: .3; }
+}
+
+/* BOMB */
+#bomb {
+  position: absolute;
+  font-size: 60px;
+  left: -100px;
+  bottom: 60%;
+  display: none;
+  animation: bombDrop 2s forwards;
+}
+
+@keyframes bombDrop {
+  100% {
+    left: 50%;
+    bottom: 10%;
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+/* BLAST */
+#blast {
+  position: absolute;
+  font-size: 100px;
+  display: none;
+  animation: blast 0.6s ease-out;
+}
+
+@keyframes blast {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* BUTTON */
+.btn {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #ff00cc, #3333ff);
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 25px;
+  box-shadow: 0 0 20px rgba(255,0,255,.6);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px #ff00cc; }
+  to { box-shadow: 0 0 25px #00ffff; }
+}
+
+/* COUNTDOWN */
+#countdown {
+  font-size: 60px;
+  letter-spacing: 5px;
+}
+
+/* POLICE */
+#police {
+  font-size: 80px;
+  display: none;
+  animation: slideIn 1s forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* CAR */
+#car {
+  display: none;
+  margin-top: 20px;
+}
+
+#car img {
+  width: 200px;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(0,255,255,.8);
+}
+
+/* SUB SIGN */
+#sign {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 14px;
+  opacity: .8;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader" class="center">
+  🚀 Initializing Time Portal...
+</div>
+
+<!-- BOMB -->
+<div id="bomb">💣</div>
+<div id="blast" class="center">💥</div>
+
+<!-- MAIN CONTENT -->
+<div id="content" class="center" style="display:none;">
+  <h1 id="message"></h1>
+  <button id="actionBtn" class="btn" style="display:none;"></button>
+</div>
+
+<!-- COUNTDOWN -->
+<div id="countdown" class="center" style="display:none;"></div>
+
+<!-- POLICE -->
+<div id="police" class="center">🚓👮‍♂️</div>
+
+<!-- CAR -->
+<div id="car" class="center">
+  <img src="WhatsApp Image 2026-01-01 at 12.47.12 AM.jpeg" alt="car">
+  <p style="margin-top:10px;">Jeb khali kare vrna 2026 me nahi ja paoge 😈</p>
+</div>
+
+<div id="sign">Collector Sagar</div>
+
+<script>
+const preloader = document.getElementById('preloader');
+const bomb = document.getElementById('bomb');
+const blast = document.getElementById('blast');
+const content = document.getElementById('content');
+const msg = document.getElementById('message');
+const btn = document.getElementById('actionBtn');
+const countdown = document.getElementById('countdown');
+const police = document.getElementById('police');
+const car = document.getElementById('car');
+
+setTimeout(() => {
+  preloader.style.display = 'none';
+  bomb.style.display = 'block';
+}, 2000);
+
+setTimeout(() => {
+  bomb.style.display = 'none';
+  blast.style.display = 'block';
+  document.body.style.background = 'radial-gradient(circle, #ff0000, #000)';
+}, 4200);
+
+setTimeout(() => {
+  blast.style.display = 'none';
+  content.style.display = 'flex';
+  msg.innerText = "🎉 Happy New Year Guys 🎉\nFrom Sagar";
+  btn.style.display = 'block';
+  btn.innerText = "Enter in 2026";
+}, 4800);
+
+btn.onclick = () => {
+  content.style.display = 'none';
+  startCountdown();
+};
+
+function startCountdown() {
+  document.body.style.background = 'radial-gradient(circle, #00ffff, #000)';
+  countdown.style.display = 'flex';
+  let year = 2000;
+
+  const timer = setInterval(() => {
+    countdown.innerText = year;
+    year++;
+
+    if (year === 2025) {
+      clearInterval(timer);
+      countdown.style.display = 'none';
+      showPolice();
+    }
+  }, 80);
+}
+
+function showPolice() {
+  document.body.style.background = '#111';
+  police.style.display = 'flex';
+
+  setTimeout(() => {
+    police.style.display = 'none';
+    content.style.display = 'flex';
+    msg.innerText = "🚨 Ruk jao!\nTumhari jeb bhari ho rahi!";
+    btn.style.display = 'block';
+    btn.innerText = "Bach kar bhage";
+    btn.onclick = showFine;
+  }, 2000);
+}
+
+function showFine() {
+  msg.innerText = "💸Koi faida nahi, Khali Kare!";
+  btn.innerText = "Khali Kare";
+  btn.onclick = showCar;
+}
+
+function showCar() {
+  content.style.display = 'none';
+  car.style.display = 'flex';
+  document.body.style.background = 'radial-gradient(circle, #ff00ff, #000)';
+}
+</script>
+
+</body>
+</html>
